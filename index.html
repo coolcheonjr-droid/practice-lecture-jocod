@@ -13,10 +13,34 @@
     padding: 0;
 }
 
+:root {
+    color-scheme: dark;
+    --page-start: #10172b;
+    --page-end: #202d4a;
+    --surface: #19243b;
+    --game-surface: #24314b;
+    --text: #ffffff;
+    --muted: #aab6cb;
+    --subtle: #8290a9;
+    --divider: #50607b;
+}
+
+body[data-theme="light"] {
+    color-scheme: light;
+    --page-start: #eef3fa;
+    --page-end: #dce6f2;
+    --surface: #ffffff;
+    --game-surface: #f0f4f9;
+    --text: #202b40;
+    --muted: #5d6b80;
+    --subtle: #66758a;
+    --divider: #c6d0de;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #10172b, #202d4a);
-    color: white;
+    background: linear-gradient(135deg, var(--page-start), var(--page-end));
+    color: var(--text);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -27,7 +51,7 @@ body {
 .container {
     width: 100%;
     max-width: 800px;
-    background: #19243b;
+    background: var(--surface);
     padding: 40px 25px;
     border-radius: 24px;
     text-align: center;
@@ -48,7 +72,7 @@ h1 {
 }
 
 .subtitle {
-    color: #aab6cb;
+    color: var(--muted);
     font-size: 14px;
     margin-bottom: 35px;
 }
@@ -57,7 +81,7 @@ h1 {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #24314b;
+    background: var(--game-surface);
     padding: 16px 12px;
     border-radius: 12px;
     margin-bottom: 12px;
@@ -105,7 +129,7 @@ h1 {
     gap: 7px;
     margin-left: 5px;
     padding-left: 12px;
-    border-left: 1px solid #50607b;
+    border-left: 1px solid var(--divider);
 }
 
 .bonus-label {
@@ -129,34 +153,55 @@ h1 {
     }
 }
 
+.theme-switch {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
 button {
-    width: 100%;
-    max-width: 320px;
-    padding: 17px;
-    margin-top: 25px;
     border: none;
     border-radius: 12px;
     background: #ffc857;
     color: #202b40;
-    font-size: 17px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
 }
 
-button:hover {
+.theme-button {
+    padding: 9px 14px;
+    background: var(--game-surface);
+    color: var(--text);
+    border: 2px solid transparent;
+}
+
+.theme-button[aria-pressed="true"] {
+    border-color: #ffc857;
+}
+
+.generate-button {
+    width: 100%;
+    max-width: 320px;
+    padding: 17px;
+    margin-top: 25px;
+    font-size: 17px;
+}
+
+.generate-button:hover {
     background: #ffdb83;
     transform: translateY(-3px);
 }
 
-button:active {
+.generate-button:active {
     transform: scale(0.97);
 }
 
 .notice {
     margin-top: 25px;
     font-size: 12px;
-    color: #8290a9;
+    color: var(--subtle);
     line-height: 1.8;
 }
 
@@ -210,6 +255,11 @@ button:active {
 
 <div class="container">
 
+    <div class="theme-switch" role="group" aria-label="화면 테마 선택">
+        <button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="true" onclick="setTheme('dark')">🌙 다크모드</button>
+        <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" onclick="setTheme('light')">☀️ 화이트모드</button>
+    </div>
+
     <div class="logo">LUCKY 645</div>
 
     <h1>🍀 행운의 로또 번호</h1>
@@ -220,7 +270,7 @@ button:active {
 
     <div id="results"></div>
 
-    <button onclick="generateNumbers()">
+    <button class="generate-button" onclick="generateNumbers()">
         🎲 5게임 번호 추천받기
     </button>
 
@@ -233,6 +283,19 @@ button:active {
 </div>
 
 <script>
+
+function setTheme(theme) {
+    document.body.dataset.theme = theme;
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.setAttribute("aria-pressed", button.dataset.themeChoice === theme);
+    });
+    localStorage.setItem("lucky645-theme", theme);
+}
+
+const savedTheme = localStorage.getItem("lucky645-theme");
+if (savedTheme === "light" || savedTheme === "dark") {
+    setTheme(savedTheme);
+}
 
 function getColor(number) {
     if (number <= 10) return "yellow";
