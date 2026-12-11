@@ -205,6 +205,77 @@ button {
     line-height: 1.8;
 }
 
+.partnership {
+    margin-top: 36px;
+    padding-top: 30px;
+    border-top: 1px solid var(--divider);
+    text-align: left;
+}
+
+.partnership h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.partnership > p {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.partnership-form {
+    display: grid;
+    gap: 14px;
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 12px 13px;
+    background: var(--game-surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: var(--subtle);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: 2px solid #ffc857;
+    outline-offset: 2px;
+}
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.submit-button:hover {
+    background: #ffdb83;
+}
+
 @media (max-width: 550px) {
     .container {
         padding: 30px 10px;
@@ -279,6 +350,35 @@ button {
         노란 테두리 숫자는 보너스 번호입니다.<br>
         번호 추천은 당첨을 보장하지 않습니다.
     </p>
+
+    <section class="partnership" aria-labelledby="partnership-title">
+        <h2 id="partnership-title">제휴 문의</h2>
+        <p>협업 제안이나 궁금한 점을 남겨주시면 확인 후 연락드리겠습니다.</p>
+
+        <form class="partnership-form" action="https://formspree.io/f/mwlblvva" method="POST">
+            <div class="form-field">
+                <label for="partner-name">이름 또는 담당자명</label>
+                <input id="partner-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+            </div>
+
+            <div class="form-field">
+                <label for="partner-email">이메일</label>
+                <input id="partner-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-field">
+                <label for="partner-company">회사 또는 단체명 <span>(선택)</span></label>
+                <input id="partner-company" name="company" type="text" autocomplete="organization" placeholder="회사 또는 단체명">
+            </div>
+
+            <div class="form-field">
+                <label for="partner-message">문의 내용</label>
+                <textarea id="partner-message" name="message" placeholder="제휴 제안 내용을 적어주세요." required></textarea>
+            </div>
+
+            <button class="submit-button" type="submit">문의 보내기</button>
+        </form>
+    </section>
 
 </div>
 
