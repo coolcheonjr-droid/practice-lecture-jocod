@@ -1,486 +1,202 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUCKY 645 - 로또 번호 추천</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    color-scheme: dark;
-    --page-start: #10172b;
-    --page-end: #202d4a;
-    --surface: #19243b;
-    --game-surface: #24314b;
-    --text: #ffffff;
-    --muted: #aab6cb;
-    --subtle: #8290a9;
-    --divider: #50607b;
-}
-
-body[data-theme="light"] {
-    color-scheme: light;
-    --page-start: #eef3fa;
-    --page-end: #dce6f2;
-    --surface: #ffffff;
-    --game-surface: #f0f4f9;
-    --text: #202b40;
-    --muted: #5d6b80;
-    --subtle: #66758a;
-    --divider: #c6d0de;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, var(--page-start), var(--page-end));
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 15px;
-}
-
-.container {
-    width: 100%;
-    max-width: 800px;
-    background: var(--surface);
-    padding: 40px 25px;
-    border-radius: 24px;
-    text-align: center;
-    box-shadow: 0 20px 60px #0005;
-}
-
-.logo {
-    color: #ffc857;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 35px;
-}
-
-.game {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--game-surface);
-    padding: 16px 12px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    animation: appear 0.4s ease;
-}
-
-.game-label {
-    color: #ffc857;
-    font-size: 13px;
-    font-weight: bold;
-    min-width: 48px;
-}
-
-.numbers {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    flex-wrap: wrap;
-}
-
-.ball {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: bold;
-    color: #222;
-    box-shadow: 0 4px 10px #0004;
-}
-
-.yellow { background: #ffd34e; }
-.blue { background: #65a9ff; }
-.red { background: #ff7777; }
-.gray { background: #d6dce5; }
-.green { background: #78dba2; }
-
-.bonus-area {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-left: 5px;
-    padding-left: 12px;
-    border-left: 1px solid var(--divider);
-}
-
-.bonus-label {
-    color: #ffc857;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.bonus-ball {
-    border: 3px solid #ffc857;
-}
-
-@keyframes appear {
-    from {
-        transform: translateY(10px);
-        opacity: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>다정한 한마디 — 메시지 게시판</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f0;
+      --ink: #252923;
+      --muted: #85877f;
+      --line: #e7e5de;
+      --accent: #53785e;
+      --accent-dark: #365840;
+      --card: #fffefa;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     }
-    to {
-        transform: translateY(0);
-        opacity: 1;
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--paper); }
+    button, input, textarea { font: inherit; }
+    .page { width: min(100% - 36px, 720px); margin: 0 auto; padding: 48px 0 80px; }
+    header { text-align: center; margin-bottom: 38px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 13px 0 10px; font-family: Georgia, "Noto Serif KR", serif; font-size: clamp(32px, 7vw, 46px); font-weight: 600; letter-spacing: -.06em; }
+    .intro { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .compose { padding: 25px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 28px #303a2410; }
+    .compose h2 { margin: 0 0 19px; font-size: 17px; letter-spacing: -.03em; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; margin-bottom: 7px; color: #656a61; font-size: 12px; font-weight: 700; }
+    input, textarea { width: 100%; padding: 12px 13px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    input:focus, textarea:focus { border-color: #87a18b; box-shadow: 0 0 0 3px #53785e18; }
+    input::placeholder, textarea::placeholder { color: #b0b1ab; }
+    .message-field { margin-top: 13px; }
+    textarea { min-height: 112px; resize: vertical; line-height: 1.6; }
+    .form-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
+    .hint { color: #a0a198; font-size: 12px; }
+    .submit { padding: 12px 19px; color: white; font-weight: 700; background: var(--accent); border: 0; border-radius: 10px; cursor: pointer; transition: background .2s, transform .2s; }
+    .submit:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .board { margin-top: 42px; }
+    .board-heading { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .board-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.04em; }
+    .count { color: var(--muted); font-size: 13px; }
+    .messages { display: grid; gap: 12px; margin-top: 17px; }
+    .message { position: relative; padding: 19px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; animation: arrive .3s ease both; }
+    .message-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .author { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 750; }
+    .avatar { display: grid; width: 30px; height: 30px; place-items: center; color: var(--accent-dark); background: #eaf0e8; border-radius: 50%; font-size: 13px; }
+    time { color: #a0a198; font-size: 11px; }
+    .message p { margin: 0; color: #555a52; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .delete { position: absolute; right: 16px; top: 55px; padding: 4px 7px; color: #a2a49d; background: transparent; border: 0; cursor: pointer; font-size: 11px; }
+    .delete:hover { color: #a64e45; }
+    .empty { padding: 42px 20px; color: var(--muted); text-align: center; background: #ffffff70; border: 1px dashed #d9d9d0; border-radius: 14px; font-size: 14px; line-height: 1.8; }
+    footer { margin-top: 34px; color: #a2a399; text-align: center; font-size: 11px; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 28px, 720px); padding-top: 35px; }
+      header { margin-bottom: 28px; }
+      .compose { padding: 19px 16px; }
+      .fields { grid-template-columns: 1fr; gap: 12px; }
+      .form-bottom { align-items: flex-end; }
+      .hint { max-width: 58%; line-height: 1.5; }
+      .message { padding: 16px; }
     }
-}
-
-.theme-switch {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-button {
-    border: none;
-    border-radius: 12px;
-    background: #ffc857;
-    color: #202b40;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.theme-button {
-    padding: 9px 14px;
-    background: var(--game-surface);
-    color: var(--text);
-    border: 2px solid transparent;
-}
-
-.theme-button[aria-pressed="true"] {
-    border-color: #ffc857;
-}
-
-.generate-button {
-    width: 100%;
-    max-width: 320px;
-    padding: 17px;
-    margin-top: 25px;
-    font-size: 17px;
-}
-
-.generate-button:hover {
-    background: #ffdb83;
-    transform: translateY(-3px);
-}
-
-.generate-button:active {
-    transform: scale(0.97);
-}
-
-.notice {
-    margin-top: 25px;
-    font-size: 12px;
-    color: var(--subtle);
-    line-height: 1.8;
-}
-
-.partnership {
-    margin-top: 36px;
-    padding-top: 30px;
-    border-top: 1px solid var(--divider);
-    text-align: left;
-}
-
-.partnership h2 {
-    margin-bottom: 8px;
-    font-size: 22px;
-}
-
-.partnership > p {
-    margin-bottom: 20px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.partnership-form {
-    display: grid;
-    gap: 14px;
-}
-
-.form-field {
-    display: grid;
-    gap: 7px;
-}
-
-.form-field label {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.form-field input,
-.form-field textarea {
-    width: 100%;
-    border: 1px solid var(--divider);
-    border-radius: 10px;
-    padding: 12px 13px;
-    background: var(--game-surface);
-    color: var(--text);
-    font: inherit;
-}
-
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-    color: var(--subtle);
-}
-
-.form-field input:focus,
-.form-field textarea:focus {
-    outline: 2px solid #ffc857;
-    outline-offset: 2px;
-}
-
-.form-field textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.submit-button {
-    width: 100%;
-    padding: 14px;
-    font-size: 15px;
-}
-
-.submit-button:hover {
-    background: #ffdb83;
-}
-
-@media (max-width: 550px) {
-    .container {
-        padding: 30px 10px;
-    }
-
-    h1 {
-        font-size: 27px;
-    }
-
-    .game {
-        gap: 4px;
-        padding: 13px 5px;
-    }
-
-    .game-label {
-        min-width: 40px;
-        font-size: 10px;
-    }
-
-    .numbers {
-        gap: 4px;
-    }
-
-    .ball {
-        width: 31px;
-        height: 31px;
-        font-size: 12px;
-    }
-
-    .bonus-area {
-        gap: 4px;
-        margin-left: 2px;
-        padding-left: 6px;
-    }
-
-    .bonus-label {
-        font-size: 9px;
-    }
-
-    .bonus-ball {
-        border-width: 2px;
-    }
-}
-</style>
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">A little note for today</div>
+      <h1>다정한 한마디</h1>
+      <p class="intro">오늘의 생각이나 따뜻한 인사를 남겨주세요.<br>당신의 한마디가 누군가의 하루를 밝혀줄 거예요.</p>
+    </header>
 
-<div class="container">
-
-    <div class="theme-switch" role="group" aria-label="화면 테마 선택">
-        <button class="theme-button" type="button" data-theme-choice="dark" aria-pressed="true" onclick="setTheme('dark')">🌙 다크모드</button>
-        <button class="theme-button" type="button" data-theme-choice="light" aria-pressed="false" onclick="setTheme('light')">☀️ 화이트모드</button>
-    </div>
-
-    <div class="logo">LUCKY 645</div>
-
-    <h1>🍀 행운의 로또 번호</h1>
-
-    <p class="subtitle">
-        버튼 하나로 행운의 번호 5게임을 추천합니다.
-    </p>
-
-    <div id="results"></div>
-
-    <button class="generate-button" onclick="generateNumbers()">
-        🎲 5게임 번호 추천받기
-    </button>
-
-    <p class="notice">
-        ※ 각 게임은 독립적으로 무작위 추첨됩니다.<br>
-        노란 테두리 숫자는 보너스 번호입니다.<br>
-        번호 추천은 당첨을 보장하지 않습니다.
-    </p>
-
-    <section class="partnership" aria-labelledby="partnership-title">
-        <h2 id="partnership-title">제휴 문의</h2>
-        <p>협업 제안이나 궁금한 점을 남겨주시면 확인 후 연락드리겠습니다.</p>
-
-        <form class="partnership-form" action="https://formspree.io/f/mwlblvva" method="POST">
-            <div class="form-field">
-                <label for="partner-name">이름 또는 담당자명</label>
-                <input id="partner-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
-            </div>
-
-            <div class="form-field">
-                <label for="partner-email">이메일</label>
-                <input id="partner-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-            </div>
-
-            <div class="form-field">
-                <label for="partner-company">회사 또는 단체명 <span>(선택)</span></label>
-                <input id="partner-company" name="company" type="text" autocomplete="organization" placeholder="회사 또는 단체명">
-            </div>
-
-            <div class="form-field">
-                <label for="partner-message">문의 내용</label>
-                <textarea id="partner-message" name="message" placeholder="제휴 제안 내용을 적어주세요." required></textarea>
-            </div>
-
-            <button class="submit-button" type="submit">문의 보내기</button>
-        </form>
+    <section class="compose" aria-labelledby="compose-title">
+      <h2 id="compose-title">메시지 남기기</h2>
+      <form id="message-form">
+        <div class="fields">
+          <div>
+            <label for="name">이름</label>
+            <input id="name" name="name" maxlength="20" placeholder="이름을 적어주세요" autocomplete="nickname" required>
+          </div>
+          <div>
+            <label for="password">삭제 비밀번호</label>
+            <input id="password" name="password" type="password" minlength="4" maxlength="30" placeholder="삭제할 때 사용해요" required>
+          </div>
+        </div>
+        <div class="message-field">
+          <label for="content">메시지</label>
+          <textarea id="content" name="content" maxlength="300" placeholder="여기에 마음을 남겨주세요..." required></textarea>
+        </div>
+        <div class="form-bottom">
+          <span class="hint">메시지는 이 브라우저에 저장됩니다 · 최대 300자</span>
+          <button class="submit" type="submit">메시지 등록하기</button>
+        </div>
+      </form>
     </section>
 
-</div>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">남겨진 이야기</h2>
+        <span class="count" id="count">0개의 메시지</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+    </section>
+    <footer>서로를 존중하는 따뜻한 게시판을 함께 만들어가요.</footer>
+  </main>
 
-<script>
+  <script>
+    const STORAGE_KEY = "kind-note-board-v1";
+    const form = document.getElementById("message-form");
+    const list = document.getElementById("messages");
+    const count = document.getElementById("count");
 
-function setTheme(theme) {
-    document.body.dataset.theme = theme;
-    document.querySelectorAll("[data-theme-choice]").forEach(button => {
-        button.setAttribute("aria-pressed", button.dataset.themeChoice === theme);
+    function loadMessages() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    let messages = loadMessages();
+
+    function render() {
+      count.textContent = `${messages.length}개의 메시지`;
+      list.replaceChildren();
+      if (!messages.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = "아직 남겨진 메시지가 없어요.<br>첫 번째 다정한 한마디를 남겨주세요.";
+        list.append(empty);
+        return;
+      }
+      for (const item of messages) {
+        const card = document.createElement("article");
+        card.className = "message";
+        const top = document.createElement("div");
+        top.className = "message-top";
+        const author = document.createElement("div");
+        author.className = "author";
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = item.name.slice(0, 1);
+        const name = document.createElement("span");
+        name.textContent = item.name;
+        author.append(avatar, name);
+        const date = document.createElement("time");
+        date.dateTime = item.createdAt;
+        date.textContent = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.createdAt));
+        top.append(author, date);
+        const content = document.createElement("p");
+        content.textContent = item.content;
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.type = "button";
+        remove.textContent = "삭제";
+        remove.setAttribute("aria-label", `${item.name}님의 메시지 삭제`);
+        remove.addEventListener("click", () => {
+          const password = window.prompt("등록할 때 입력한 삭제 비밀번호를 적어주세요.");
+          if (password === null) return;
+          if (password !== item.password) {
+            window.alert("비밀번호가 맞지 않습니다.");
+            return;
+          }
+          messages = messages.filter(message => message.id !== item.id);
+          saveMessages();
+          render();
+        });
+        card.append(top, content, remove);
+        list.append(card);
+      }
+    }
+
+    function saveMessages() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      } catch {
+        window.alert("브라우저 저장 공간에 메시지를 저장하지 못했어요.");
+      }
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name")).trim();
+      const password = String(data.get("password"));
+      const content = String(data.get("content")).trim();
+      if (!name || password.length < 4 || !content) return;
+      messages.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name, password, content, createdAt: new Date().toISOString() });
+      saveMessages();
+      form.reset();
+      render();
     });
-    localStorage.setItem("lucky645-theme", theme);
-}
 
-const savedTheme = localStorage.getItem("lucky645-theme");
-if (savedTheme === "light" || savedTheme === "dark") {
-    setTheme(savedTheme);
-}
-
-function getColor(number) {
-    if (number <= 10) return "yellow";
-    if (number <= 20) return "blue";
-    if (number <= 30) return "red";
-    if (number <= 40) return "gray";
-    return "green";
-}
-
-function createGame() {
-
-    // 1~45 숫자 생성
-    let pool = [];
-
-    for (let i = 1; i <= 45; i++) {
-        pool.push(i);
-    }
-
-    // 숫자 무작위 섞기
-    for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-
-    // 당첨번호 6개
-    const mainNumbers = pool.slice(0, 6).sort((a, b) => a - b);
-
-    // 나머지 숫자 중 보너스 번호 1개
-    const bonusNumber = pool[6];
-
-    return {
-        mainNumbers,
-        bonusNumber
-    };
-}
-
-function generateNumbers() {
-
-    const results = document.getElementById("results");
-
-    let html = "";
-
-    // 5게임 생성
-    for (let i = 1; i <= 5; i++) {
-
-        const game = createGame();
-
-        html += `
-            <div class="game">
-
-                <div class="game-label">
-                    GAME ${i}
-                </div>
-
-                <div class="numbers">
-
-                    ${game.mainNumbers.map(number => `
-                        <div class="ball ${getColor(number)}">
-                            ${number}
-                        </div>
-                    `).join("")}
-
-                </div>
-
-                <div class="bonus-area">
-
-                    <span class="bonus-label">BONUS</span>
-
-                    <div class="ball bonus-ball ${getColor(game.bonusNumber)}">
-                        ${game.bonusNumber}
-                    </div>
-
-                </div>
-
-            </div>
-        `;
-    }
-
-    results.innerHTML = html;
-}
-
-// 페이지 접속 시 자동으로 5게임 생성
-generateNumbers();
-
-</script>
-
+    render();
+  </script>
 </body>
 </html>
